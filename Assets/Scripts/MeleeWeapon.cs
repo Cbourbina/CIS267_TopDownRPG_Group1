@@ -3,13 +3,9 @@ using UnityEngine;
 
 public class MeleeWeapon : MonoBehaviour
 {
+    //WeaponData contains all the stats about the specific weapon
     [SerializeField]
-    private int damage;
-    [SerializeField]
-    private float cooldown;
-    [SerializeField]
-    private float hitboxDuration;
-
+    WeaponData weaponData;
     [SerializeField]
     private GameObject hitbox;
 
@@ -35,12 +31,12 @@ public class MeleeWeapon : MonoBehaviour
         canAttack = false;
         hitbox.SetActive(true);
         //Pauses code here until hitbox duration is over
-        yield return new WaitForSeconds(hitboxDuration);
+        yield return new WaitForSeconds(weaponData.hitboxDuration);
 
         hitbox.SetActive(false);
 
         //Reenables player attack after cooldown window is open
-        yield return new WaitForSeconds(cooldown - hitboxDuration);
+        yield return new WaitForSeconds(weaponData.cooldown - weaponData.hitboxDuration);
         canAttack = true;
     }
 
@@ -48,7 +44,7 @@ public class MeleeWeapon : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
-            collision.GetComponent<Health>().decreaseHealth(damage);
+            collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
             //Do damage
         }
     }

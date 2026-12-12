@@ -5,7 +5,7 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - icon: {instanceID: 0}
-  - prefab: {fileID: 8550119735075026037, guid: d90b1177db8c8794898be9ead209f5a4, type: 3}
+  - prefab: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

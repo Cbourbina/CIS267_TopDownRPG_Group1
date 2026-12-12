@@ -290,7 +290,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90627894d8c1250469d97fd4bd54d8b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 10
-  cooldown: 0.5
-  hitboxDuration: 0.25
+  weaponData: {fileID: 11400000, guid: 94c77d4062d434749bb471fc07b44aba, type: 2}
   hitbox: {fileID: 2434350963967939000}
