@@ -8,13 +8,13 @@ public class MeleeWeapon : MonoBehaviour
     WeaponData weaponData;
     [SerializeField]
     private GameObject hitbox;
+    private Inventory inventory;
 
     private bool canAttack = true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        
+        inventory = GetComponentInParent<Inventory>();
     }
 
     // Update is called once per frame
@@ -34,9 +34,14 @@ public class MeleeWeapon : MonoBehaviour
         yield return new WaitForSeconds(weaponData.hitboxDuration);
 
         hitbox.SetActive(false);
+        if (inventory != null)
+        {
+            inventory.useDurability();
+        }
 
         //Reenables player attack after cooldown window is open
-        yield return new WaitForSeconds(weaponData.cooldown - weaponData.hitboxDuration);
+        float remainingCooldown = Mathf.Max(0f, weaponData.cooldown - weaponData.hitboxDuration);
+        yield return new WaitForSeconds(remainingCooldown);
         canAttack = true;
     }
 

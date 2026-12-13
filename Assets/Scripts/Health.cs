@@ -7,7 +7,7 @@ public class Health : MonoBehaviour
     private int maxHealth;
     private int health;
 
-    //Sets heeakth to max when game object is spawned
+    //Sets health to max when game object is spawned
     private void Awake()
     {
         health = maxHealth;

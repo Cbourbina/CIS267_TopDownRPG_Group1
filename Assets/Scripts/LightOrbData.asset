@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Light Orb
   icon: {fileID: -2413806693520163455, guid: 8cbab00036b62cd49adb4dbd9bb0eafd, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 7761244230668831502, guid: d88bf96643495e045aa67d33f05800e5, type: 3}
   canStack: 1

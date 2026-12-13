@@ -31,16 +31,21 @@ public class Inventory : MonoBehaviour
         }
         //Grabs weapon/item from selected inventory slot
         InventorySlot newItem = inventorySlots[slotNum];
-        if (newItem.itemData != null)
+        //Debug.Log(newItem.itemData.itemName + " has been equipped from inventory slot " + slotNum);
+        if (newItem.itemData != null && newItem.itemData.prefab != null)
         {
             //Spawns newly selected weapon/item in players hand if it exists
             equipped = Instantiate(newItem.itemData.prefab, hand);
-            Debug.Log(newItem.itemData.itemName + " has been equipped from inventory slot " + slotNum);
         }
     }
 
     public void addItem(ItemData newItem)
     {
+        if (newItem == null)
+        {
+            return;
+        }
+
         //If item is stackable look for already existing item and add to its amount
         if (newItem.canStack)
         {
@@ -49,24 +54,33 @@ public class Inventory : MonoBehaviour
                 if (inventorySlots[i].itemData != null && inventorySlots[i].itemData == newItem)
                 {
                     inventorySlots[i].stackAmount += 1;
+                    return;
                 }
             }
         }
         else
         {
-            //Find first open inventory slot and put item there
             for (int i = 0; i < inventorySlots.Length; i++)
             {
-                if (inventorySlots[i].itemData == null)
+                if (inventorySlots[i].itemData == newItem)
                 {
-                    inventorySlots[i].setInventorySlot(newItem);
-                    //Equip item if it is put into currently selected slot
-                    if (i == slotIndex)
-                    {
-                        selectSlot(i);
-                    }
                     return;
                 }
+            }
+        }
+
+        //Find first open inventory slot and put item there
+        for (int i = 0; i < inventorySlots.Length; i++)
+        {
+            if (inventorySlots[i].itemData == null)
+            {
+                inventorySlots[i].setInventorySlot(newItem);
+                //Equip item if it is put into currently selected slot
+                if (i == slotIndex)
+                {
+                    selectSlot(i);
+                }
+                return;
             }
         }
     }
@@ -132,6 +146,49 @@ public class Inventory : MonoBehaviour
         {
             selectSlot(slotIndex);
             Debug.Log(slotIndex);
+        }
+    }
+
+    public void useDurability()
+    {
+        InventorySlot currentSlot = inventorySlots[slotIndex];
+        if (currentSlot == null)
+        {
+            return;
+        }
+        if (currentSlot.itemData is WeaponData weapon && weapon.maxDurability > 0)
+        {
+            currentSlot.currentDurability -= 1;
+
+            if (currentSlot.currentDurability <= 0)
+            {
+                currentSlot.clearInventorySlot();
+
+                if (equipped != null)
+                {
+                    Destroy(equipped);
+                }
+            }
+        }
+    }
+
+    public void consumeItem()
+    {
+        InventorySlot currentSlot = inventorySlots[slotIndex];
+        if (currentSlot == null)
+        {
+            return;
+        }
+
+        currentSlot.stackAmount -= 1;
+
+        if (currentSlot.stackAmount <= 0)
+        {
+            currentSlot.clearInventorySlot();
+            if (equipped != null)
+            {
+                Destroy(equipped);
+            }
         }
     }
 }
