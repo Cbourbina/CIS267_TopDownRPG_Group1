@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 60318300833322208}
+  - component: {fileID: 2286989738753746448}
   m_Layer: 0
   m_Name: Hand
   m_TagString: Untagged
@@ -32,6 +33,28 @@ Transform:
   - {fileID: 1885744898046355966}
   m_Father: {fileID: 9099586175653696082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2286989738753746448
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2323383303547994874}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0df9e5248c883df4787b240e6e8b3c57, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3320043321427627020
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,6 +246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 25
+  isPlayer: 0
 --- !u!114 &-8436484073329398838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +261,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropLoot
   weaponPrefabToDrop: {fileID: 2310400999611865174, guid: 632657e00fcaa2641be816c57f1eeb4b, type: 3}
   lightOrbPrefabToDrop: {fileID: 4736499941539483069, guid: b9d9cad12ffd6b3438e246046be8b27f, type: 3}
+  heartFragment: {fileID: 5198068289038162186, guid: 3ec8033d3ec225442beb17626a77c08f, type: 3}
+  greenCrystal: {fileID: 2789117252434447636, guid: df030d32749180f41aa3e6d4bf97c634, type: 3}
+  purpleCrystal: {fileID: 3982735338259133323, guid: e8d08b934e7b6f54e9c39973558ef811, type: 3}
+  goldCrystal: {fileID: 2198284448873019933, guid: f870ba28cbe1d914d81500851ca8c819, type: 3}
   itemDropRadius: 5
 --- !u!1001 &3535875251282036323
 PrefabInstance:

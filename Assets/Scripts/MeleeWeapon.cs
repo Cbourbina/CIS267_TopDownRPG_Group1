@@ -13,12 +13,15 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
     private GameObject hitbox;
     private Inventory inventory;
 
+    private Animator animator;
+
     private bool canAttack = true;
     private float enemyAttackDelay = 1f;
 
     private void Awake()
     {
         inventory = GetComponentInParent<Inventory>();
+        animator = GetComponentInParent<Animator>();
     }
 
     // Update is called once per frame
@@ -41,10 +44,17 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
     private IEnumerator attack()
     {
         canAttack = false;
+
         if (!isPlayerControlled)
         {
             yield return new WaitForSeconds(enemyAttackDelay);
         }
+
+        if (animator != null)
+        {
+            animator.SetTrigger("Attack");
+        }
+
         hitbox.SetActive(true);
         //Pauses code here until hitbox duration is over
         yield return new WaitForSeconds(weaponData.hitboxDuration);

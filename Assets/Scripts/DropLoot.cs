@@ -9,7 +9,14 @@ public class DropLoot : MonoBehaviour
     private GameObject weaponPrefabToDrop;
     [SerializeField]
     private GameObject lightOrbPrefabToDrop;
-
+    [SerializeField]
+    private GameObject heartFragment;
+    [SerializeField]
+    private GameObject greenCrystal;
+    [SerializeField]
+    private GameObject purpleCrystal;
+    [SerializeField]
+    private GameObject goldCrystal;
     private int randomNum;
     [SerializeField]
     private float itemDropRadius = 5f;
@@ -35,6 +42,34 @@ public class DropLoot : MonoBehaviour
                 spawnPosition = transform.position + (Vector3)randomOffset;
 
                 Instantiate(weaponPrefabToDrop, spawnPosition, Quaternion.identity);
+            }
+            else if (randomNum <= 40)
+            {
+                randomOffset = UnityEngine.Random.insideUnitCircle * itemDropRadius;
+                spawnPosition = transform.position + (Vector3)randomOffset;
+
+                Instantiate(purpleCrystal, spawnPosition, Quaternion.identity);
+            }
+            else if (randomNum <= 50)
+            {
+                randomOffset = UnityEngine.Random.insideUnitCircle * itemDropRadius;
+                spawnPosition = transform.position + (Vector3)randomOffset;
+
+                Instantiate(goldCrystal, spawnPosition, Quaternion.identity);
+            }
+            else if (randomNum <= 60)
+            {
+                randomOffset = UnityEngine.Random.insideUnitCircle * itemDropRadius;
+                spawnPosition = transform.position + (Vector3)randomOffset;
+
+                Instantiate(greenCrystal, spawnPosition, Quaternion.identity);
+            }
+            else
+            {
+                randomOffset = UnityEngine.Random.insideUnitCircle * itemDropRadius;
+                spawnPosition = transform.position + (Vector3)randomOffset;
+
+                Instantiate(heartFragment, spawnPosition, Quaternion.identity);
             }
         }
         if (lightOrbPrefabToDrop != null)
