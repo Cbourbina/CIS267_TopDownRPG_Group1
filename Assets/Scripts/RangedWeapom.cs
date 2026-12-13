@@ -1,8 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-public class RangedWeapom : MonoBehaviour
+public class RangedWeapom : MonoBehaviour, IWeapon
 {
+    [SerializeField]
+    private bool isPlayerControlled = true;
     [SerializeField]
     private WeaponData weaponData;
     [SerializeField]
@@ -21,7 +23,15 @@ public class RangedWeapom : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && canAttack)
+        if (isPlayerControlled && Input.GetMouseButtonDown(0))
+        {
+            tryAttack();
+        }
+    }
+
+    public void tryAttack()
+    {
+        if (canAttack)
         {
             StartCoroutine(fireProjectile());
         }
@@ -31,7 +41,23 @@ public class RangedWeapom : MonoBehaviour
     {
         canAttack = false;
         GameObject projectileToFire = Instantiate(projectilePrefab, projectileSpawnLocation.position, projectileSpawnLocation.rotation);
-        projectileToFire.GetComponent<Projectile>().initializeProjectile(weaponData.damage, transform.root.gameObject);
+        Projectile projectile = projectileToFire.GetComponent<Projectile>();
+        
+        if (projectile != null)
+        {
+            GameObject shooter;
+            if (transform.parent != null && transform.parent.parent != null)
+            {
+                shooter = transform.parent.parent.gameObject;
+            }
+            else
+            {
+                shooter = transform.root.gameObject;
+            }
+
+            projectile.initializeProjectile(weaponData.damage, shooter);
+        }
+        
         if (inventory != null)
         {
             inventory.useDurability();

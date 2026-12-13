@@ -1,8 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
-public class MeleeWeapon : MonoBehaviour
+public class MeleeWeapon : MonoBehaviour, IWeapon
 {
+    [SerializeField]
+    private bool isPlayerControlled = true;
+
     //WeaponData contains all the stats about the specific weapon
     [SerializeField]
     WeaponData weaponData;
@@ -20,7 +23,15 @@ public class MeleeWeapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && canAttack)
+        if (isPlayerControlled && Input.GetMouseButtonDown(0))
+        {
+            tryAttack();
+        }
+    }
+
+    public void tryAttack()
+    {
+        if (canAttack)
         {
             StartCoroutine(attack());
         }
@@ -47,10 +58,20 @@ public class MeleeWeapon : MonoBehaviour
 
     public void collisionHandler(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        if (isPlayerControlled)
         {
-            collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
-            //Do damage
+            if (collision.CompareTag("Enemy"))
+            {
+                collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
+            }
         }
+        else
+        {
+            if (collision.CompareTag("Player"))
+            {
+                collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
+            }
+        }
+
     }
 }

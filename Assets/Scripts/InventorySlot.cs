@@ -23,4 +23,6 @@ public class InventorySlot
         itemData = null;
         stackAmount = 0;
     }
+
+    public bool IsEmpty => itemData == null || stackAmount <= 0;
 }

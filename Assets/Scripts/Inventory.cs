@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
+    public event Action onChange;
+
+    public InventorySlot[] Slots => inventorySlots;
+    public int SlotIndex => slotIndex;
+
     [SerializeField]
     private Transform hand;
     [SerializeField]
@@ -37,6 +42,7 @@ public class Inventory : MonoBehaviour
             //Spawns newly selected weapon/item in players hand if it exists
             equipped = Instantiate(newItem.itemData.prefab, hand);
         }
+        onChange?.Invoke();
     }
 
     public void addItem(ItemData newItem)
@@ -54,6 +60,7 @@ public class Inventory : MonoBehaviour
                 if (inventorySlots[i].itemData != null && inventorySlots[i].itemData == newItem)
                 {
                     inventorySlots[i].stackAmount += 1;
+                    onChange?.Invoke();
                     return;
                 }
             }
@@ -64,6 +71,11 @@ public class Inventory : MonoBehaviour
             {
                 if (inventorySlots[i].itemData == newItem)
                 {
+                    if (inventorySlots[i].itemData is WeaponData weapon && weapon.maxDurability > 0)
+                    {
+                        inventorySlots[i].currentDurability = weapon.maxDurability;
+                        onChange?.Invoke();
+                    }
                     return;
                 }
             }
@@ -80,6 +92,7 @@ public class Inventory : MonoBehaviour
                 {
                     selectSlot(i);
                 }
+                onChange?.Invoke();
                 return;
             }
         }
@@ -170,6 +183,7 @@ public class Inventory : MonoBehaviour
                 }
             }
         }
+        onChange?.Invoke();
     }
 
     public void consumeItem()
@@ -190,5 +204,6 @@ public class Inventory : MonoBehaviour
                 Destroy(equipped);
             }
         }
+        onChange?.Invoke();
     }
 }

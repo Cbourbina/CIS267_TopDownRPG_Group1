@@ -19,6 +19,12 @@ public class Health : MonoBehaviour
         if (health <= 0)
         {
             //death or game over
+            DropLoot dropLoot = GetComponent<DropLoot>();
+            if (dropLoot != null)
+            {
+                dropLoot.dropLoot();
+            }
+
             Destroy(this.gameObject);
         }
     }
