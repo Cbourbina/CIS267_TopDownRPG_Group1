@@ -1,5 +1,6 @@
 # CIS267_TopDownRPG_Group1
 2D Top Down Exploration RPG Game
+
 DESCRIPTION: 
 	  Our game is a top-down RPG set in a dark, purgatory-like realm where the player takes on the role of a "Lightbearer." The "Lightbearer" must restore the state of the realm and defeat the final boss in order to fulfill their duty as "Lightbearer". The player's goal is to explore realm they are spawned into, defeat a collection of 4 different types of enemies/ mini bosses, collect items, and gather the needed amount of light orbs in order to beat the final boss. Collected light orbs will be taken to altars which will then open up the boss level, where the player can then win the game. 
     
