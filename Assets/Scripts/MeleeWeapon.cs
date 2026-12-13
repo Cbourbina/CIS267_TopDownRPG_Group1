@@ -62,7 +62,15 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
         {
             if (collision.CompareTag("Enemy"))
             {
-                collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
+                //powered up means the hit kills the enemy outright
+                if (GetComponentInParent<Health>().IsPoweredUp())
+                {
+                    collision.GetComponent<Health>().Kill();
+                }
+                else
+                {
+                    collision.GetComponent<Health>().decreaseHealth(weaponData.damage);
+                }
             }
         }
         else

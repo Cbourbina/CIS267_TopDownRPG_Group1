@@ -1,11 +1,19 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class Health : MonoBehaviour
 {
     [SerializeField]
     private int maxHealth;
     private int health;
+
+    
+    private float immunityTimeLeft;
+
+    //true while the player's weapons are powered up
+    private bool isPoweredUp;
+
 
     //Sets health to max when game object is spawned
     private void Awake()
@@ -27,10 +35,75 @@ public class Health : MonoBehaviour
 
             Destroy(this.gameObject);
         }
+
+        //count the immunity timer down every frame
+        if (immunityTimeLeft > 0)
+        {
+            immunityTimeLeft -= Time.deltaTime;
+        }
     }
 
     public void decreaseHealth(int damage)
     {
+        //no damage while the immunity timer is running
+        if (immunityTimeLeft > 0)
+        {
+            Debug.Log("Immune, no damage. Immunity left: " + immunityTimeLeft);
+            return;
+        }
+
         health -= damage;
+
+      
+        Debug.Log("Took " + damage + " damage, health is now " + health + " / " + maxHealth);
     }
+
+    //heart fragments call this, health can never go above the max
+    public void Heal(int amount)
+    {
+        health += amount;
+        if (health > maxHealth)
+        {
+            health = maxHealth;
+        }
+
+        //show the new health in the Console
+        //check to make sure heart is good - bb
+        Debug.Log("Healed " + amount + ", health is now " + health + " / " + maxHealth);
+
+
+
+    }
+
+    //the green crystal calls this to make the player immune for a few seconds
+    public void GiveImmunity(float seconds)
+    {
+        immunityTimeLeft = seconds;
+        Debug.Log("Immunity started");
+    }
+
+    public void SetPoweredUp(bool value)
+    {
+        isPoweredUp = value;
+        Debug.Log("Powered up: " + value);
+    }
+
+    public bool IsPoweredUp()
+    {
+        return isPoweredUp;
+    }
+    //turns the power-up off after the crystal's time runs out
+    private void EndPowerUp()
+    {
+        SetPoweredUp(false);
+    }
+
+    //destroys this object right away, no matter how much health it has
+    public void Kill()
+    {
+        health = 0;
+    }
+
+
+
 }

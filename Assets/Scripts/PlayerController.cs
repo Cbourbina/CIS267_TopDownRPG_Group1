@@ -7,17 +7,35 @@ public class PlayerController : MonoBehaviour
     private float moveSpeed;
     private Camera cam;
     private Vector2 mousePosition;
+    //the speed the player normally moves at, so a speed boost can go back to it
+    private float baseSpeed;
+    private float speedBoostTimeLeft;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         cam = Camera.main;
+        baseSpeed = moveSpeed;
     }
 
     // Update is called once per frame
     void Update()
     {
+        //count the speed boost down and go back to normal speed when it ends
+        if (speedBoostTimeLeft > 0)
+        {
+            speedBoostTimeLeft -= Time.deltaTime;
+
+            if (speedBoostTimeLeft <= 0)
+            {
+                moveSpeed = baseSpeed;
+                Debug.Log("Speed boost ended");
+            }
+        }
+
+
         movePlayer();
         mousePosition = cam.ScreenToWorldPoint(Input.mousePosition);
     }
@@ -44,5 +62,14 @@ public class PlayerController : MonoBehaviour
         float angle = Mathf.Atan2(distance.y, distance.x) * Mathf.Rad2Deg + offset;
         //Rotates player direction
         rb.rotation = angle;
+    }
+
+    //the gold crystal calls this to speed the player up for a few seconds
+    public void SpeedBoost(float multiplier, float seconds)
+    {
+        //always multiply the normal speed so a second crystal resets the boost instead of stacking
+        moveSpeed = baseSpeed * multiplier;
+        speedBoostTimeLeft = seconds;
+        Debug.Log("Speed boost started, speed is now " + moveSpeed);
     }
 }

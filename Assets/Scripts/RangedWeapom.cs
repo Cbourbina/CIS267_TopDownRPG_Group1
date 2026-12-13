@@ -55,7 +55,18 @@ public class RangedWeapom : MonoBehaviour, IWeapon
                 shooter = transform.root.gameObject;
             }
 
-            projectile.initializeProjectile(weaponData.damage, shooter);
+            //powered up shots do 9999 damage so the enemy dies in one hit
+            int damage = weaponData.damage;
+            if (isPlayerControlled)
+            {
+                Health shooterHealth = shooter.GetComponent<Health>();
+                if (shooterHealth != null && shooterHealth.IsPoweredUp())
+                {
+                    damage = 9999;
+                }
+            }
+
+            projectile.initializeProjectile(damage, shooter);
         }
         
         if (inventory != null)
