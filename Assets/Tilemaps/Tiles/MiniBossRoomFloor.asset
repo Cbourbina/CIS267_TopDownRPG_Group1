@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: MiniBossRoomFloor
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 7482667652216324306, guid: ae96356c248c7ae4c9c3d79fea81c83a, type: 3}
-  m_Color: {r: 1, g: 0.52179044, b: 0, a: 1}
+  m_Sprite: {fileID: 8334733483372285664, guid: 854364b0f3bc60b46be038cd5ae24257, type: 3}
+  m_Color: {r: 0.6320754, g: 0.6320754, b: 0.6320754, a: 1}
   m_Transform:
     e00: 1
     e01: 0

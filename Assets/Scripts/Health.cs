@@ -24,6 +24,10 @@ public class Health : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isPlayer)
+        {
+            GameManager.Instance.currentHealth = health;
+        }
         if (health <= 0)
         {
             //if the player died, show the game over screen
@@ -36,6 +40,8 @@ public class Health : MonoBehaviour
                 }
             }
 
+            GameManager.Instance.incrementEnemiesSlain();
+
             //death or game over
             DropLoot dropLoot = GetComponent<DropLoot>();
             if (dropLoot != null)
@@ -43,7 +49,7 @@ public class Health : MonoBehaviour
                 dropLoot.dropLoot();
             }
 
-            if (maxHealth >= 500)
+            if (maxHealth >= 250)
             {
                 GameManager.Instance.gameOver(true);
             }

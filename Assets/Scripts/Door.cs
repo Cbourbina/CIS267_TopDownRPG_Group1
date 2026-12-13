@@ -11,7 +11,7 @@ public class Door : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.Instance.orbsCollected >= 2)
+        if (GameManager.Instance.orbsCollected >= 25)
         {
             Destroy(this.gameObject);
         }

@@ -223,6 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 500
+  isPlayer: 0
 --- !u!114 &-8436484073329398838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,7 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d99f9066c06a8645b1f5bb486475dec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropLoot
-  weaponPrefabToDrop: {fileID: 5992783338839006006, guid: 91fc9126fc9c1584cb77c1d43b2fa9bc, type: 3}
+  weaponPrefabToDrop: {fileID: 7831167703238589050, guid: b750726b345823548a9d0fd4c0bc6c24, type: 3}
   lightOrbPrefabToDrop: {fileID: 4736499941539483069, guid: b9d9cad12ffd6b3438e246046be8b27f, type: 3}
   itemDropRadius: 5
 --- !u!1001 &3604934709201120991
