@@ -6,10 +6,14 @@ DESCRIPTION:
     
 HOW TO PLAY: 
     Players can use WASD to move around the map. The inventory system is a hot=bar where weapons and light orbs can be permanently stored. The player can use num keys 1-5 to cycle through their hot-bar. 
+	
           ---	     Player and enemies:
+		  
               •	      Player is fully animated with idle, walking, death, and attack animations. Player can have up to 4 weapons and 25 light orbs.
               •	      Enemies: There are 5 types of enemies. 3 of these enemies use the 3 unique weapons. One enemy, the knight, is a slow and heavy built character that uses the greatsword. Another enemy, called the reaper, uses a scythe and is fast, high damage, and low health. Another enemy, the mage, is a low health ranged attacker that uses the staff weapon. Additionally, there is a low health and fast enemy that deals low damage to the player. The final boss uses the scythe weapon, deals high damage, and has high health. 
+			  
            ---	    Collectibles and weapons:
+		   
               •	      Colored crystals (Green, purple, and gold). The green crystal gives the player immunity upon collecting, the purple crystal gives the player strength, and the gold crystal gives the player extra speed.
               •	      Heart fragments around the map replenishes the player's health.
               •	      Light orbs are permanent items used to unlock the final boss and beat the game.
