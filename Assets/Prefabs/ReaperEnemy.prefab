@@ -246,6 +246,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 60318300833322208}
     m_Modifications:
+    - target: {fileID: 303747986277195852, guid: 00f9f729045287a4ebc4271f3e3328d6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.401
+      objectReference: {fileID: 0}
+    - target: {fileID: 303747986277195852, guid: 00f9f729045287a4ebc4271f3e3328d6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.629
+      objectReference: {fileID: 0}
     - target: {fileID: 1454475857306668922, guid: 00f9f729045287a4ebc4271f3e3328d6, type: 3}
       propertyPath: weaponData
       value: 

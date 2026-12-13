@@ -178,7 +178,7 @@ Transform:
   m_GameObject: {fileID: 7620462414529971607}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalPosition: {x: 0.512, y: 0.6, z: 0}
   m_LocalScale: {x: 0.15, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -290,5 +290,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90627894d8c1250469d97fd4bd54d8b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
+  isPlayerControlled: 1
   weaponData: {fileID: 11400000, guid: 94c77d4062d434749bb471fc07b44aba, type: 2}
   hitbox: {fileID: 2434350963967939000}

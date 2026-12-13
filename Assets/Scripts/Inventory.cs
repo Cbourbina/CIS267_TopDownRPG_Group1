@@ -60,6 +60,7 @@ public class Inventory : MonoBehaviour
                 if (inventorySlots[i].itemData != null && inventorySlots[i].itemData == newItem)
                 {
                     inventorySlots[i].stackAmount += 1;
+                    GameManager.Instance.incrementOrbCount();
                     onChange?.Invoke();
                     return;
                 }
@@ -79,6 +80,11 @@ public class Inventory : MonoBehaviour
                     return;
                 }
             }
+        }
+
+        if (newItem.canStack)
+        {
+            GameManager.Instance.incrementOrbCount();
         }
 
         //Find first open inventory slot and put item there
@@ -195,6 +201,7 @@ public class Inventory : MonoBehaviour
         }
 
         currentSlot.stackAmount -= 1;
+        GameManager.Instance.decrementOrbCount();
 
         if (currentSlot.stackAmount <= 0)
         {
