@@ -22,4 +22,4 @@ STRUGGLES AND CHALLENGES:
      Group 1 did not have many significant issues but we were very short on time to ensure all of the parts of this project could be completed. We completed base requirements but we struggled to fully flesh out our game.
      
 REFERENCES: 
-     Layla created the pixel art for the collectibles, floor and wall tiles, altar, and weapons. Player art and animations were edited by Layla but originally created here (https://xzany.itch.io/top-down-adventurer-character). Enemy art and animations were created but could not be implemented properly due to time limitations. 
+     Layla created the pixel art for the collectibles, floor and wall tiles, altar, and weapons. Player art and animations were edited by Layla but originally created here (https://xzany.itch.io/top-down-adventurer-character). Enemy art and animations were created but could not be implemented properly due to time limitations. Sounds for this game were found on: https://pixabay.com/sound-effects/search/game%20walking%20sound/?pagi=3
