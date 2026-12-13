@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GreatSwordData
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   itemName: Great Sword
-  icon: {fileID: 3625043607559282579, guid: 1b5d5d66b3ed6d94b8b7e51aebcd29a2, type: 3}
+  icon: {fileID: -6360951540215640696, guid: d264bdf0fe3b56d4b8ec2b68494cd3d1, type: 3}
   prefab: {fileID: 8550119735075026037, guid: ee4c3f434d4a8c44db428c1b88ca812f, type: 3}
   canStack: 0
   damage: 50
