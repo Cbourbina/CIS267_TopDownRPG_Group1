@@ -18,5 +18,5 @@ MonoBehaviour:
   canStack: 0
   damage: 50
   cooldown: 2
-  hitboxDuration: 1
+  hitboxDuration: 0.5
   maxDurability: 0
