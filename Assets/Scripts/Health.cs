@@ -7,9 +7,9 @@ public class Health : MonoBehaviour
     [SerializeField]
     private int maxHealth;
     private int health;
-
     
     private float immunityTimeLeft;
+    public bool isPlayer = false;
 
     //true while the player's weapons are powered up
     private bool isPoweredUp;
@@ -41,6 +41,16 @@ public class Health : MonoBehaviour
             if (dropLoot != null)
             {
                 dropLoot.dropLoot();
+            }
+
+            if (maxHealth >= 500)
+            {
+                GameManager.Instance.gameOver(true);
+            }
+
+            if (isPlayer)
+            {
+                GameManager.Instance.gameOver(false);
             }
 
             Destroy(this.gameObject);

@@ -14,6 +14,7 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
     private Inventory inventory;
 
     private bool canAttack = true;
+    private float enemyAttackDelay = 1f;
 
     private void Awake()
     {
@@ -40,6 +41,10 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
     private IEnumerator attack()
     {
         canAttack = false;
+        if (!isPlayerControlled)
+        {
+            yield return new WaitForSeconds(enemyAttackDelay);
+        }
         hitbox.SetActive(true);
         //Pauses code here until hitbox duration is over
         yield return new WaitForSeconds(weaponData.hitboxDuration);

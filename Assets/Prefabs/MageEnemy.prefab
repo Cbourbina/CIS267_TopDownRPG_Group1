@@ -290,6 +290,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MagicStaff
       objectReference: {fileID: 0}
+    - target: {fileID: 4217773219407370594, guid: 1536daba210f39848aab6dee19b787b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4217773219407370594, guid: 1536daba210f39848aab6dee19b787b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.372
+      objectReference: {fileID: 0}
     - target: {fileID: 8637168297202578939, guid: 1536daba210f39848aab6dee19b787b0, type: 3}
       propertyPath: weaponData
       value: 
