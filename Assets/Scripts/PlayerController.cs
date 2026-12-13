@@ -10,7 +10,15 @@ public class PlayerController : MonoBehaviour
     //the speed the player normally moves at, so a speed boost can go back to it
     private float baseSpeed;
     private float speedBoostTimeLeft;
+    [SerializeField]
+    private Transform hand;
+    private Animator animator;
 
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -60,8 +68,21 @@ public class PlayerController : MonoBehaviour
         Vector2 distance = mousePosition - rb.position;
         //Calculates angle from arc tan of lines from player to cursor while taking into account starting rotation
         float angle = Mathf.Atan2(distance.y, distance.x) * Mathf.Rad2Deg + offset;
+        
+        if (hand != null)
+        {
+            hand.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
+
+        if (animator != null && distance.sqrMagnitude > 0.001f)
+        {
+            Vector2 direction = distance.normalized;
+            animator.SetFloat("MoveX", direction.x);
+            animator.SetFloat("MoveY", direction.y);
+        }
+
         //Rotates player direction
-        rb.rotation = angle;
+        //rb.rotation = angle;
     }
 
     //the gold crystal calls this to speed the player up for a few seconds

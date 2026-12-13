@@ -12,6 +12,7 @@ public class Projectile : MonoBehaviour
 
     //The GameObject responsible for firing the projectile
     private GameObject projectileShooter;
+    string shooterTag;
 
     // Update is called once per frame
     void Update()
@@ -23,29 +24,28 @@ public class Projectile : MonoBehaviour
     {
         projectileDamage = damage;
         projectileShooter = shooter;
+        if (projectileShooter != null)
+        {
+            shooterTag = shooter.tag;
+        }
         //Destroys the projectile after its duration is up
         Destroy(this.gameObject, projectileDuration);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        if (!string.IsNullOrEmpty(shooterTag) && collision.CompareTag(shooterTag))
         {
-            if (projectileShooter.CompareTag("Player"))
-            {
-                collision.GetComponent<Health>().decreaseHealth(projectileDamage);
-                Destroy(this.gameObject);
-            }
+            return;
         }
-        if (collision.CompareTag("Player"))
+
+        Health health = collision.GetComponent<Health>();
+        if (health != null)
         {
-            if (projectileShooter.CompareTag("Enemy"))
-            {
-                collision.GetComponent<Health>().decreaseHealth(projectileDamage);
-                Destroy(this.gameObject);
-            }
+            health.decreaseHealth(projectileDamage);
+            Destroy(this.gameObject);
         }
-        if (collision.CompareTag("Wall"))
+        else if (!collision.isTrigger)
         {
             Destroy(this.gameObject);
         }
