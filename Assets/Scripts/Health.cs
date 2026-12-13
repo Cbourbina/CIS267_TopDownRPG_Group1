@@ -26,6 +26,16 @@ public class Health : MonoBehaviour
     {
         if (health <= 0)
         {
+            //if the player died, show the game over screen
+            if (CompareTag("Player"))
+            {
+                GameOverScreen screen = FindFirstObjectByType<GameOverScreen>();
+                if (screen != null)
+                {
+                    screen.gameover(1);
+                }
+            }
+
             //death or game over
             DropLoot dropLoot = GetComponent<DropLoot>();
             if (dropLoot != null)
