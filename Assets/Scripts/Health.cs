@@ -7,7 +7,7 @@ public class Health : MonoBehaviour
     private int maxHealth;
     private int health;
 
-    //Sets heeakth to max when game object is spawned
+    //Sets health to max when game object is spawned
     private void Awake()
     {
         health = maxHealth;
@@ -19,6 +19,12 @@ public class Health : MonoBehaviour
         if (health <= 0)
         {
             //death or game over
+            DropLoot dropLoot = GetComponent<DropLoot>();
+            if (dropLoot != null)
+            {
+                dropLoot.dropLoot();
+            }
+
             Destroy(this.gameObject);
         }
     }

@@ -16,6 +16,7 @@ MonoBehaviour:
   icon: {fileID: 7482667652216324306, guid: ae96356c248c7ae4c9c3d79fea81c83a, type: 3}
   prefab: {fileID: 8550119735075026037, guid: d90b1177db8c8794898be9ead209f5a4, type: 3}
   canStack: 0
-  damage: 10
-  cooldown: 0.5
+  damage: 25
+  cooldown: 0.25
   hitboxDuration: 0.25
+  maxDurability: 0

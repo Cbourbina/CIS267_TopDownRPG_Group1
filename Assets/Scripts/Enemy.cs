@@ -7,22 +7,33 @@ public class Enemy : MonoBehaviour
 
     //how fast the enemy moves
     [SerializeField]
-    private float moveSpeed;
+    private float moveSpeed = 3f;
     //how close the player has to be before the enemy starts chasing
-  
-    private float detectionRange;
+
+    [SerializeField]
+    private float detectionRange = 8f;
+    //The range in which the enemy stops for a ranged attack
+
+    [SerializeField]
+    private float attackRange = 1.5f;
     //how much damage the enemy does per hit
-   
-    private int contactDamage;
+
+    [SerializeField]
+    private int contactDamage = 10;
     //seconds between hits so the player is not drained instantly
-  
-    private float damageCooldown;
+
+    [SerializeField]
+    private float damageCooldown = 1f;
     private float nextDamageTime;
+    //IWeapon allows either the ranged or melee scripts to be accessed based on the prefab
+    private IWeapon equippedWeapon;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        //Gets weapon from enemys hand
+        equippedWeapon = GetComponentInChildren<IWeapon>();
 
         //find the player by its tag
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -52,7 +63,22 @@ public class Enemy : MonoBehaviour
         {
             //line from the enemy to the player, shrunk to a length of 1 so it only gives a direction
             Vector2 direction = ((Vector2)player.position - rb.position).normalized;
-            rb.linearVelocity = direction * moveSpeed;
+
+            //Angle to rotate enemy to aim at the player that is offset by 90 degrees
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+            rb.rotation = angle;
+
+            //Stops enemy when in range and attempts attack
+            if (equippedWeapon != null && distance <= attackRange)
+            {
+                rb.linearVelocity = Vector2.zero;
+                equippedWeapon.tryAttack();
+            }
+            //Else continue to move toward player
+            else
+            {
+                rb.linearVelocity = direction * moveSpeed;
+            }
         }
         else
         {
