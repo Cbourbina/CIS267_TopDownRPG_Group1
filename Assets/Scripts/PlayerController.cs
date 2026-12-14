@@ -46,6 +46,11 @@ public class PlayerController : MonoBehaviour
 
         movePlayer();
         mousePosition = cam.ScreenToWorldPoint(Input.mousePosition);
+        if (animator != null)
+        {
+            bool isMoving = rb.linearVelocity.sqrMagnitude > 0.01f;
+            animator.SetBool("isMoving", isMoving);
+        }
     }
 
     private void FixedUpdate()
