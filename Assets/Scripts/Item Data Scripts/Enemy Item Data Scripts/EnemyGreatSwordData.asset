@@ -20,3 +20,5 @@ MonoBehaviour:
   cooldown: 1
   hitboxDuration: 0.25
   maxDurability: 15
+  attackSound: {fileID: 8300000, guid: d58421e4629c74f4b86abefd747d18c2, type: 3}
+  volume: 0.25

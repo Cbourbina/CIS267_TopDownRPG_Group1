@@ -9,4 +9,7 @@ public class WeaponData : ItemData
     public float cooldown = 0.5f;
     public float hitboxDuration = 0.25f;
     public int maxDurability = 0;
+
+    public AudioClip attackSound;
+    public float volume = 1f;
 }

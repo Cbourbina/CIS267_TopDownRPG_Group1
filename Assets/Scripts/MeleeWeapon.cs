@@ -17,11 +17,13 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
 
     private bool canAttack = true;
     private float enemyAttackDelay = 1f;
+    private AudioSource audioSource;
 
     private void Awake()
     {
         inventory = GetComponentInParent<Inventory>();
         animator = GetComponentInParent<Animator>();
+        audioSource = GetComponentInParent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -53,6 +55,11 @@ public class MeleeWeapon : MonoBehaviour, IWeapon
         if (animator != null)
         {
             animator.SetTrigger("Attack");
+        }
+
+        if (audioSource != null && weaponData.attackSound != null)
+        {
+            audioSource.PlayOneShot(weaponData.attackSound, weaponData.volume);
         }
 
         hitbox.SetActive(true);

@@ -14,10 +14,12 @@ public class RangedWeapom : MonoBehaviour, IWeapon
     [SerializeField]
     private bool canAttack = true;
     private Inventory inventory;
+    private AudioSource audioSource;
 
     private void Awake()
     {
         inventory = GetComponentInParent<Inventory>();
+        audioSource = GetComponentInParent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -40,6 +42,12 @@ public class RangedWeapom : MonoBehaviour, IWeapon
     private IEnumerator fireProjectile()
     {
         canAttack = false;
+
+        if (audioSource != null && weaponData.attackSound != null)
+        {
+            audioSource.PlayOneShot(weaponData.attackSound, weaponData.volume);
+        }
+
         GameObject projectileToFire = Instantiate(projectilePrefab, projectileSpawnLocation.position, projectileSpawnLocation.rotation);
         Projectile projectile = projectileToFire.GetComponent<Projectile>();
         

@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private Transform hand;
     private Animator animator;
+    [SerializeField]
+    private AudioSource walkAudio;
 
 
     private void Awake()
@@ -50,6 +52,19 @@ public class PlayerController : MonoBehaviour
         {
             bool isMoving = rb.linearVelocity.sqrMagnitude > 0.01f;
             animator.SetBool("isMoving", isMoving);
+        }
+
+        if (walkAudio != null)
+        {
+            bool isMoving = rb.linearVelocity.sqrMagnitude > 0.01f;
+            if (isMoving && !walkAudio.isPlaying)
+            {
+                walkAudio.Play();
+            }
+            else if (!isMoving && walkAudio.isPlaying)
+            {
+                walkAudio.Stop();
+            }
         }
     }
 
